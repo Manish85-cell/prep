@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GATE CS/IT · Binding Vow Planner</title>
+<meta name="claude:search" content="An editable day-by-day GATE CS/IT exam countdown planner themed like Jujutsu Kaisen binding vows and Demon Slayer missions. Tick days with an oath, edit or add tasks, and watch curse level, breathing streak and slayer rank. Dark, ink and crimson look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{--ink:#0d0b14;--panel:#17131f;--line:#2f2740;--text:#f0eaf5;--muted:#a69db6;--crim:#e0414d;--vio:#9a6bff;--green:#3fae85;--water:#63bff0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(ellipse at 90% -10%,#3a1630 0,transparent 45%),var(--ink);color:var(--text);font:15px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;transition:background .6s}
+body.cursed{background:radial-gradient(ellipse at 90% -10%,#5a1230 0,transparent 50%),radial-gradient(ellipse at 0 100%,#2a1458 0,transparent 45%),var(--ink)}
+main{max-width:1040px;margin:auto;padding:28px 18px 70px}
+h1,h2,.serif{font-family:"Shippori Mincho",Georgia,serif}
+.haori{height:14px;border-radius:3px;background:repeating-conic-gradient(#15121c 0 25%,var(--green) 0 50%) 0 0/28px 28px;opacity:.85;margin-bottom:22px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;margin:0 0 10px;font-weight:800}
+.sub{color:var(--muted);max-width:560px;margin:0}
+.ring{position:relative;width:140px;height:140px}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .5s,stroke .5s}
+body.cursed .ring .fg{stroke:var(--vio)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 30px "Shippori Mincho",serif}
+.status{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 18px;border-block:1px solid var(--line)}
+.status div{padding:14px 12px;border-left:1px solid var(--line)}.status div:first-child{border-left:0;padding-left:0}
+.status b{display:block;font:800 26px "Shippori Mincho",serif}.status span{color:var(--muted);font-size:13px}
+#curse{color:var(--vio)}body.cursed #curse{color:var(--crim);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{text-shadow:0 0 14px var(--crim)}}
+.voice{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--green);background:var(--panel);padding:14px 16px;border-radius:6px}
+.voice.giyu{border-left-color:var(--water)}.voice.moon{border-left-color:var(--crim)}.voice.curse{border-left-color:var(--vio)}
+.voice .who{font:800 15px "Shippori Mincho",serif;min-width:92px}.voice p{margin:0;flex:1}
+button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:#6c5b8c}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+button.on{border-color:var(--green);color:var(--green)}button.pri{background:var(--crim);border-color:var(--crim);color:#fff;font-weight:700}button.danger{color:var(--crim)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:28px 0 8px}.bar div{display:flex;gap:8px;flex-wrap:wrap}
+.weekhead{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.weekhead h2{margin:0;font-size:19px}.weekhead span{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vow{display:flex;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;position:relative}
+.vow.today{box-shadow:0 0 0 2px var(--water)}
+.vow.done,.vow.atoned{border-color:#245a47;background:linear-gradient(90deg,#13241f,var(--panel) 40%)}
+.vow.missed,.vow.forsworn{border-color:#6b2447;background:linear-gradient(90deg,#2a1230,var(--panel) 45%)}
+.vow.moon{border-top:3px solid var(--crim)}
+.seal{flex:0 0 44px;height:44px;border-radius:50%;border:2px solid #6c5b8c;font:800 20px "Shippori Mincho",serif;padding:0;display:grid;place-items:center;background:transparent}
+.done .seal,.atoned .seal{background:var(--green);border-color:var(--green);color:#06150f}
+.missed .seal,.forsworn .seal{background:#3a1240;border-color:var(--crim);color:var(--crim)}
+.body{min-width:0;flex:1}.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.tag{padding:1px 8px;border-radius:20px;background:#2a2040;color:#c9b6ff}.tag.s{background:#16302a;color:var(--green)}.tag.m{background:#4a1520;color:#ff8c94}.tag.c{background:#3a1240;color:var(--crim)}
+.subject{font-weight:700;margin-top:3px}.task{color:#cfc6dc;font-size:13.5px}.done .task,.atoned .task{color:var(--muted)}
+.acts{display:flex;gap:6px;margin-top:8px}.acts button{padding:3px 9px;font-size:12px;color:var(--muted)}
+dialog{background:var(--panel);color:var(--text);border:1px solid #6c5b8c;border-radius:8px;padding:22px;width:min(460px,92vw)}
+dialog::backdrop{background:#000a}dialog h3{margin:0 0 8px;font:800 21px "Shippori Mincho",serif}
+label{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+input,select,textarea{width:100%;margin-top:4px;background:var(--ink);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.3s;background:#1e1830;border:1px solid var(--green);border-radius:8px;padding:12px 16px;width:min(520px,92vw);z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{border-color:var(--crim)}
+.empty{color:var(--muted);padding:30px 0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.ring{display:none}.cards{grid-template-columns:1fr}.status{grid-template-columns:repeat(2,1fr)}.status div:nth-child(3){border-left:0;padding-left:0}.voice{flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<div class="haori"></div>
+<section class="hero"><div><h1>Bind the vow.<br>Hold the line.</h1>
+<p class="sub">Every day is a binding vow made with your future self. Keep it and grow stronger. Skip it, or swear it’s done when it isn’t, and the curse is yours to carry. Exam day is 6 February 2027.</p></div>
+<div class="ring"><svg width="140" height="140" viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" id="ringfg" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="377"/></svg><b id="pct">0%</b></div></section>
+<div class="status"><div><b id="days">–</b><span>days until the exam</span></div><div><b id="curse">0</b><span>curse level</span></div><div><b id="form">0</b><span>breathing form (streak)</span></div><div><b id="rank">–</b><span id="rankSub">slayer rank</span></div></div>
+<div class="voice" id="voice"><div class="who" id="who"></div><p id="say"></p><button id="more" title="Hear another voice">Another word</button></div>
+<div class="bar"><div id="filters"></div><div><button id="add" class="pri">Add a vow</button><button id="reset" class="danger">Reset plan</button></div></div>
+<div id="cal"></div>
+</main>
+<div id="toast"></div>
+<dialog id="ask"><form method="dialog"><h3 id="at"></h3><p id="ab" style="margin:0;color:var(--muted)"></p><div class="row"><button value="n" id="an"></button><button value="y" id="ay" class="pri"></button></div></form></dialog>
+<dialog id="ed"><form method="dialog"><h3 id="et">Edit vow</h3>
+<label>Date<input type="date" id="fd" required></label>
+<label>Type<select id="fk"><option>Study</option><option>Revision</option></select></label>
+<label>Subject (include “mock” to summon an Upper Moon boss)<input id="fs" required maxlength="80"></label>
+<label>Task<textarea id="ft" rows="4" required maxlength="400"></textarea></label>
+<div class="row"><button value="x" id="fdel" formnovalidate class="danger">Delete</button><button value="c" formnovalidate>Cancel</button><button value="s" class="pri">Save vow</button></div></form></dialog>
+<script>
+const D=[["2026-12-20","R","Baseline + weekly revision","Quick diagnostic: one short subject test from a previously studied subject. Review OS/DBMS notes and identify your starting weak areas."],["2026-12-21","S","Computer Networks","Lectures 11–12; make concise notes and solve related PYQs."],["2026-12-22","S","Computer Networks","Lectures 13–14; focus on data link/network-layer concepts."],["2026-12-23","S","Computer Networks","Lectures 15–16; practise numerical and conceptual questions."],["2026-12-24","S","Computer Networks","Lectures 17–18; revise IPv4 addressing and subnetting."],["2026-12-25","S","Computer Networks","Lectures 19–20; consolidate the week's learning."],["2026-12-26","R","CN revision","Revise lectures 11–20; subnetting/IP addressing practice; timed CN topic test."],["2026-12-27","R","CN + Discrete revision","Revise CN lectures 21–27 and IPv4. Review Discrete foundations; solve a short mixed set."],["2026-12-28","S","Computer Networks","Lectures 21–22; build a one-page topic checklist."],["2026-12-29","S","Computer Networks","Lectures 23–24; solve topic-wise PYQs."],["2026-12-30","S","Computer Networks","Lectures 25–27; finish the playlist and list weak areas."],["2026-12-31","S","Discrete Mathematics","Logic, propositions, predicates and inference; start PYQs."],["2027-01-01","S","Discrete Mathematics","Sets, relations and functions; practise standard GATE questions."],["2027-01-02","R","Discrete revision","Active recall of logic, sets, relations and combinatorics; timed PYQs and error log."],["2027-01-03","R","Discrete + TOC revision","Revise graph theory and Discrete weak spots; start automata/regular-language recall."],["2027-01-04","S","Discrete Mathematics","Combinatorics: counting, permutations and combinations."],["2027-01-05","S","Discrete Mathematics","Recurrence relations and generating-function basics; PYQs."],["2027-01-06","S","Discrete Mathematics","Graph theory: connectivity, trees, paths and circuits."],["2027-01-07","S","Discrete Mathematics","Algebraic structures / remaining high-yield areas; mixed practice."],["2027-01-08","S","TOC","Finite automata, regular expressions and regular languages."],["2027-01-09","R","TOC revision","Revise FA, CFG, PDA and TM; timed TOC test; analyse mistakes."],["2027-01-10","R","TOC + Compiler revision","TOC mixed PYQs; recall compiler phases, parsing and syntax-directed translation."],["2027-01-11","S","TOC","CFG, derivations, parse trees and ambiguity."],["2027-01-12","S","TOC","PDA and context-free languages; PYQs."],["2027-01-13","S","TOC","Turing machines, decidability and mixed TOC practice."],["2027-01-14","S","Compiler Design","Lexical analysis, parsing and syntax-directed translation."],["2027-01-15","S","Compiler Design","Intermediate code, runtime environments and code generation."],["2027-01-16","R","Compiler + DLD revision","Compiler short notes and PYQs; revise flip-flops, counters and FSMs."],["2027-01-17","R","DSA + core revision","DSA timed PYQs; OS and DBMS active recall; note repeated errors."],["2027-01-18","S","Compiler Design","Code optimisation, data-flow analysis and PYQs."],["2027-01-19","S","DLD — Sequential Circuits","Latches, flip-flops, registers and counters."],["2027-01-20","S","DLD — Sequential Circuits","State diagrams/tables, FSMs and sequential-circuit PYQs."],["2027-01-21","S","DSA","Asymptotic analysis, recurrences, sorting and searching PYQs."],["2027-01-22","S","DSA","Trees, heaps, hashing and balanced-tree concepts."],["2027-01-23","R","Core + Maths revision","CAO/C/DLD mixed practice; Linear Algebra and Probability formula recall + PYQs."],["2027-01-24","R","Full mock 1 + analysis","Take full-length mock 1 in a realistic exam window; analyse it and record conceptual, calculation and time-management errors."],["2027-01-25","S","DSA","Graphs, BFS/DFS, shortest paths and MST; timed PYQs."],["2027-01-26","S","Core subject practice","OS: processes, CPU scheduling, synchronisation and deadlocks."],["2027-01-27","S","Core subject practice","DBMS: SQL, transactions, normalisation, indexing and file organisation."],["2027-01-28","S","Core subject practice","CAO + C programming + DLD: mixed timed PYQ sets."],["2027-01-29","S","Mathematics","Linear Algebra + Probability: formula recall and timed PYQs."],["2027-01-30","R","Mock 1 repair + revision","Finish mock 1 analysis; repair the top weak areas and revise short notes. Do not take another full mock just for volume."],["2027-01-31","R","Final revision","Short notes, formula sheets, error log and light mixed questions. Stop heavy study early; prepare exam essentials."],["2027-02-01","S","Mock phase","Full-length mock 2 under exam conditions; simulate the actual exam window."],["2027-02-02","S","Mock phase","Analyse mock 2; classify errors and repair the highest-impact weaknesses."],["2027-02-03","S","Mock phase","Full-length mock 3 under exam conditions."],["2027-02-04","S","Mock phase","Analyse mock 3; revise formulas, short notes and your error log."],["2027-02-05","S","Final consolidation","Light revision only: high-yield notes, common traps, sleep and exam logistics."]];
+const VOICES={
+tanjiro:["You showed up today, and that matters. Walls break one patient swing at a time.","Be kind to yourself. Tired is not the same as beaten, so take a breath and keep your blade up.","A small honest day beats a perfect day you only imagined. You can do this.","Every vow you keep makes the next one lighter. I believe in you."],
+giyu:["Mourning a missed day cuts nothing. Pick up your blade and repair it today.","Your vow doesn’t care how you feel. It cares what you do next. Move.","Hesitation is the only enemy you have already lost to. End it."],
+moon:["A mock exam is a strong demon: it hits hard because it wants you to learn. Face it in full.","Boss day. Exam conditions, no pausing, no peeking. Cut through it."],
+curse:["The unkept vow festers. Clear your missed days and the curse breaks.","You swore, and the vow remembers. Atone by doing the work you owe."]};
+const RANKS=[[0,"Mizunoto"],[6,"Tsuchinoto"],[14,"Kanoto"],[22,"Hinoto"],[32,"Kinoto"],[44,"Hashira"]];
+const KEY="gate-vow-planner-v2",q=s=>document.querySelector(s),iso=d=>d.toLocaleDateString("en-CA"),today=iso(new Date());
+let S={plan:null,st:{}},filter="all",vi=0;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const fresh=()=>D.map((r,i)=>({id:"d"+i,date:r[0],kind:r[1]=="R"?"Revision":"Study",subject:r[2],task:r[3]}));
+if(!S.plan)S.plan=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const boss=e=>/mock/i.test(e.subject);
+const stat=e=>S.st[e.id]||(e.date<today?"missed":"open");
+const fmt=(d,o)=>new Date(d+"T12:00:00").toLocaleDateString("en-IN",o);
+function ask(t,b,y,n){return new Promise(r=>{q("#at").textContent=t;q("#ab").textContent=b;q("#ay").textContent=y;q("#an").textContent=n;const d=q("#ask");d.returnValue="";d.onclose=()=>r(d.returnValue==="y");d.showModal()})}
+let tt;function toast(who,text,bad){const t=q("#toast");t.className="show"+(bad?" bad":"");t.innerHTML="";const b=document.createElement("b");b.className="serif";b.textContent=who+": ";t.append(b,text);clearTimeout(tt);tt=setTimeout(()=>t.className="",5200)}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function stats(){
+ const P=S.plan,done=P.filter(e=>["done","atoned"].includes(stat(e))).length,missed=P.filter(e=>stat(e)=="missed").length,fs=P.filter(e=>stat(e)=="forsworn").length,curse=missed+fs*2;
+ const days=Math.max(0,Math.round((new Date("2027-02-06")-new Date(today))/864e5));
+ let streak=0,d=new Date();const ok=x=>{const e=P.find(p=>p.date==x);return e&&["done","atoned"].includes(stat(e))};
+ if(!ok(iso(d)))d.setDate(d.getDate()-1);while(ok(iso(d))){streak++;d.setDate(d.getDate()-1)}
+ const rank=[...RANKS].reverse().find(r=>done>=r[0])[1],pc=P.length?Math.round(done/P.length*100):0;
+ q("#days").textContent=days;q("#curse").textContent=curse;q("#form").textContent=streak;q("#rank").textContent=rank;
+ q("#rankSub").textContent=done+" of "+P.length+" vows kept";q("#pct").textContent=pc+"%";
+ q("#ringfg").style.strokeDashoffset=377-377*pc/100;document.body.classList.toggle("cursed",curse>0);return curse}
+function voice(next){
+ const curse=stats(),te=S.plan.find(e=>e.date==today);let k=curse?"curse":te&&boss(te)?"moon":"tanjiro";
+ if(next){k=pick(curse?["giyu","curse"]:["tanjiro","giyu","moon"])}
+ const names={tanjiro:"Tanjiro",giyu:"Giyu",moon:"Upper Moon duel",curse:"The vow"};
+ const v=q("#voice");v.className="voice "+(k=="tanjiro"?"":k);q("#who").textContent=names[k];q("#say").textContent=pick(VOICES[k])}
+function render(){
+ const root=q("#cal");root.innerHTML="";const P=[...S.plan].sort((a,b)=>a.date<b.date?-1:1),G={};
+ P.forEach(e=>{const d=new Date(e.date+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));(G[iso(d)]??=[]).push(e)});
+ const f=e=>filter=="all"||(filter=="pending"?["open","missed","forsworn"].includes(stat(e)):filter=="cursed"?["missed","forsworn"].includes(stat(e)):e.kind==filter);
+ let n=0;Object.entries(G).forEach(([k,items],i)=>{const vis=items.filter(f);if(!vis.length)return;n++;
+  const en=new Date(k+"T12:00:00");en.setDate(en.getDate()+6);
+  const sec=document.createElement("section"),h=document.createElement("div");h.className="weekhead";
+  h.innerHTML="<h2>Week "+(i+1)+"</h2><span>"+fmt(k,{day:"numeric",month:"short"})+" to "+en.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+"</span>";
+  const c=document.createElement("div");c.className="cards";
+  vis.forEach(e=>{const s=stat(e),a=document.createElement("article");a.className="vow "+s+(boss(e)?" moon":"")+(e.date==today?" today":"");
+   const seal=document.createElement("button");seal.className="seal";seal.textContent=s=="missed"||s=="forsworn"?"呪":s=="open"?"誓":"成";
+   seal.setAttribute("aria-label",s=="open"?"Swear this vow is done":"Vow status: "+s);seal.onclick=()=>toggle(e);
+   const b=document.createElement("div");b.className="body";
+   const m=document.createElement("div");m.className="meta";
+   const t1=document.createElement("span");t1.className="tag "+(e.kind=="Study"?"s":"");t1.textContent=e.kind;m.append(t1);
+   if(boss(e)){const x=document.createElement("span");x.className="tag m";x.textContent="Upper Moon";m.append(x)}
+   if(s=="missed"||s=="forsworn"){const x=document.createElement("span");x.className="tag c";x.textContent=s=="missed"?"Cursed: vow broken":"Cursed: false oath";m.append(x)}
+   if(s=="atoned"){const x=document.createElement("span");x.className="tag";x.textContent="Atoned";m.append(x)}
+   const dt=document.createElement("span");dt.textContent=fmt(e.date,{weekday:"short",day:"numeric",month:"short"})+(e.date==today?" (today)":"");m.append(dt);
+   const sb=document.createElement("div");sb.className="subject";sb.textContent=e.subject;
+   const tk=document.createElement("div");tk.className="task";tk.textContent=e.task;
+   const ac=document.createElement("div");ac.className="acts";
+   const ed=document.createElement("button");ed.textContent="Edit";ed.onclick=()=>edit(e.id);ac.append(ed);
+   if(s=="done"||s=="atoned"){const l=document.createElement("button");l.textContent="I lied";l.title="Confess a false oath";l.onclick=()=>lie(e);ac.append(l)}
+   b.append(m,sb,tk,ac);a.append(seal,b);c.append(a)});
+  sec.append(h,c);root.append(sec)});
+ if(!n)root.innerHTML='<p class="empty">Nothing here. Change the filter, or add a vow.</p>';
+ stats()}
+async function toggle(e){const s=stat(e);
+ if(s=="done"||s=="atoned"){if(await ask("Undo this vow?","This returns the day to pending. No penalty.","Undo","Keep it")){delete S.st[e.id];save();render()}return}
+ const late=e.date<today;
+ const ok=await ask("Swear the oath","“"+e.subject+"” — have you truly finished the task? A false oath binds a curse twice as heavy as a missed day.",late?"I swear, and I atone":"I swear it’s done","Not yet");
+ if(!ok)return;S.st[e.id]=late?"atoned":"done";save();render();
+ toast("Tanjiro",pick(VOICES.tanjiro))}
+async function lie(e){if(await ask("Confess a false oath?","Admit you marked this without finishing. The curse deepens, but honesty lets you redo the vow.","I lied","Cancel")){S.st[e.id]="forsworn";save();render();voice();toast("The vow","Your false oath is bound. Redo the task to break it.",true)}}
+function edit(id){const e=id&&S.plan.find(x=>x.id==id),d=q("#ed");
+ q("#et").textContent=e?"Edit vow":"Add a vow";q("#fd").value=e?e.date:today;q("#fk").value=e?e.kind:"Study";q("#fs").value=e?e.subject:"";q("#ft").value=e?e.task:"";
+ q("#fdel").style.display=e?"":"none";d.returnValue="";
+ d.onclose=async()=>{const r=d.returnValue;
+  if(r=="s"){const v={date:q("#fd").value,kind:q("#fk").value,subject:q("#fs").value.trim(),task:q("#ft").value.trim()};
+   if(e)Object.assign(e,v);else S.plan.push({id:"n"+Date.now(),...v});save();render();voice()}
+  if(r=="x"&&await ask("Delete this vow?","“"+e.subject+"” will be removed from the plan for good.","Delete","Keep")){S.plan=S.plan.filter(x=>x.id!=id);delete S.st[id];save();render()}};
+ d.showModal()}
+const F=[["all","All days"],["Study","Study"],["Revision","Revision"],["pending","Pending"],["cursed","Cursed"]];
+F.forEach(([k,l])=>{const b=document.createElement("button");b.textContent=l;b.className=k==filter?"on":"";b.onclick=()=>{filter=k;[...q("#filters").children].forEach(x=>x.className=x===b?"on":"");render()};q("#filters").append(b)});
+q("#add").onclick=()=>edit(null);q("#more").onclick=()=>voice(true);
+q("#reset").onclick=async()=>{if(await ask("Reset the whole plan?","This restores the original 48 days and erases all progress and edits.","Reset everything","Cancel")){S={plan:fresh(),st:{}};save();render();voice()}};
+render();voice();
+</script></body></html>
